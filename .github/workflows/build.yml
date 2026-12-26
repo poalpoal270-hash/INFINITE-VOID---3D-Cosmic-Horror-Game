@@ -1,0 +1,27 @@
+name: Build Infinite Void
+on: [push, workflow_dispatch]
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: '[ ! -f infinite-void-project.zip ] || unzip -o infinite-void-project.zip'
+      - run: mkdir -p app/src/main/assets && curl -fL -o app/src/main/assets/three.min.js https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '8.9'
+      - run: |
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleDebug
+          else
+            gradle assembleDebug
+          fi
+      - uses: actions/upload-artifact@v6
+        with:
+          name: InfiniteVoid-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
