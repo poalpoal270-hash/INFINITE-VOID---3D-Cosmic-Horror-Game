@@ -1,0 +1,1 @@
+{"name":"infinite-void","version":"1.0.0","description":"Infinite Void","author":"Infinite Void","main":"main.js","devDependencies":{"electron":"^37.0.0","electron-builder":"^26.0.0"},"build":{"appId":"com.infinitevoid.game","productName":"InfiniteVoid","files":["main.js","app/src/main/assets/**"],"win":{"target":"portable","icon":"app/src/main/res/drawable/icon.png"}}}
